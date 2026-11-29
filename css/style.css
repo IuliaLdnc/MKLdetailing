@@ -99,7 +99,7 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.header__row { height: 100%; display: flex; align-items: center; gap: 32px; }
+.header__row { height: 100%; display: flex; align-items: center; gap: 24px; }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand img { border-radius: 50%; box-shadow: 0 0 0 2px var(--red); }
@@ -133,6 +133,30 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
 }
 .nav a:hover { color: var(--text); }
 .nav a:hover::after { transform: scaleX(1); }
+
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.lang button {
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--red); color: #fff; }
 
 .burger {
   display: none;
@@ -331,6 +355,11 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
 .contacts__list dd { font-size: 1.08rem; font-weight: 600; }
 .contacts__list dd.is-empty { color: var(--muted); font-weight: 500; }
 .contacts__list a { transition: color .2s; }
+.contacts__list dd.contacts__link { margin-top: 6px; font-size: 0.92rem; color: var(--red-hover); }
+.hours { display: grid; gap: 6px; }
+.hours div { display: flex; justify-content: space-between; gap: 16px; }
+.hours span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hours .is-off { color: var(--muted); font-weight: 500; }
 .contacts__list a:hover { color: var(--red-hover); }
 
 .map {
@@ -407,7 +436,9 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .header__cta { display: none; }
-  .burger { display: block; margin-left: auto; }
+  .lang { margin-left: auto; }
+  .burger { display: block; }
+  .header__row { gap: 12px; }
   .nav {
     position: absolute;
     top: var(--header-h);
@@ -424,6 +455,10 @@ h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
   .nav a { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
   .nav a:last-child { border-bottom: 0; }
   .nav a::after { display: none; }
+}
+
+@media (max-width: 420px) {
+  .brand__name em { display: none; }
 }
 
 @media (max-width: 560px) {

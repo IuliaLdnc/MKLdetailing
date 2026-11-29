@@ -1,10 +1,16 @@
 <!doctype html>
+<!--
+  Сайт на двух языках. Русский текст написан прямо в тегах,
+  румынский — в атрибуте data-ro того же тега. Меняйте оба сразу.
+-->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MKL Detailing — детейлинг автомобилей</title>
-  <meta name="description" content="MKL Detailing — профессиональный уход за автомобилем: полировка, керамика, химчистка салона, защитные покрытия.">
+  <title data-ro="MKL Detailing — detailing auto în Chișinău">MKL Detailing — детейлинг автомобилей в Кишинёве</title>
+  <meta name="description"
+        content="MKL Detailing — профессиональный уход за автомобилем в Кишинёве: полировка, керамика, химчистка салона, защитные покрытия."
+        data-ro="MKL Detailing — îngrijire auto profesională în Chișinău: polishare, protecție ceramică, curățarea salonului, folii de protecție.">
   <meta name="theme-color" content="#121316">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -17,21 +23,26 @@
 
 <header class="header" id="top">
   <div class="container header__row">
-    <a class="brand" href="#top" aria-label="MKL Detailing — на главную">
+    <a class="brand" href="#top" aria-label="MKL Detailing">
       <img src="images/logo.png" alt="" width="44" height="44">
       <span class="brand__name">MKL <em>Detailing</em></span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#services">Услуги</a>
-      <a href="#about">О нас</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contacts">Контакты</a>
+    <nav class="nav" id="nav">
+      <a href="#services" data-ro="Servicii">Услуги</a>
+      <a href="#about" data-ro="Despre noi">О нас</a>
+      <a href="#reviews" data-ro="Recenzii">Отзывы</a>
+      <a href="#contacts" data-ro="Contacte">Контакты</a>
     </nav>
 
-    <a class="btn btn--small header__cta" href="#contacts">Записаться</a>
+    <div class="lang" role="group" aria-label="Язык / Limba">
+      <button type="button" data-lang="ru" aria-pressed="true" title="Русский">RU</button>
+      <button type="button" data-lang="ro" aria-pressed="false" title="Română">RO</button>
+    </div>
 
-    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+    <a class="btn btn--small header__cta" href="#contacts" data-ro="Programează-te">Записаться</a>
+
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -43,15 +54,18 @@
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
-        <p class="eyebrow">Детейлинг-студия</p>
-        <h1>Возвращаем автомобилю <span class="accent">заводской блеск</span></h1>
-        <p class="lead">
+        <p class="eyebrow" data-ro="Studio de detailing">Детейлинг-студия</p>
+        <h1>
+          <span data-ro="Redăm mașinii tale">Возвращаем автомобилю</span>
+          <span class="accent" data-ro="strălucirea de fabrică">заводской блеск</span>
+        </h1>
+        <p class="lead" data-ro="Polishare, protecție pentru vopsea și curățare profundă a salonului. Lucrăm atent, fără grabă și tratăm fiecare mașină ca pe a noastră.">
           Полировка, защитные покрытия и глубокая чистка салона.
           Работаем аккуратно, без спешки и относимся к каждой машине как к своей.
         </p>
         <div class="hero__actions">
-          <a class="btn" href="#contacts">Записаться</a>
-          <a class="btn btn--ghost" href="#services">Наши услуги</a>
+          <a class="btn" href="#contacts" data-ro="Programează-te">Записаться</a>
+          <a class="btn btn--ghost" href="#services" data-ro="Serviciile noastre">Наши услуги</a>
         </div>
       </div>
 
@@ -67,41 +81,41 @@
   <section class="section" id="services">
     <div class="container">
       <div class="section__head">
-        <p class="eyebrow">Услуги</p>
-        <h2>Что мы делаем</h2>
-        <p class="section__sub">Подберём уход под состояние автомобиля и ваши задачи — от быстрой свежести до полного преображения.</p>
+        <p class="eyebrow" data-ro="Servicii">Услуги</p>
+        <h2 data-ro="Ce facem">Что мы делаем</h2>
+        <p class="section__sub" data-ro="Alegem îngrijirea potrivită pentru starea mașinii și nevoile tale — de la o împrospătare rapidă până la o transformare completă.">Подберём уход под состояние автомобиля и ваши задачи — от быстрой свежести до полного преображения.</p>
       </div>
 
       <div class="cards">
         <article class="card">
           <span class="card__num">01</span>
-          <h3>Полировка кузова</h3>
-          <p>Убираем царапины, потёртости и голограммы, возвращаем лаку глубину цвета и зеркальный блеск.</p>
+          <h3 data-ro="Polishare caroserie">Полировка кузова</h3>
+          <p data-ro="Îndepărtăm zgârieturile, urmele fine și hologramele, redăm lacului profunzimea culorii și luciul de oglindă.">Убираем царапины, потёртости и голограммы, возвращаем лаку глубину цвета и зеркальный блеск.</p>
         </article>
         <article class="card">
           <span class="card__num">02</span>
-          <h3>Керамическое покрытие</h3>
-          <p>Долговременная защита лака: насыщенный блеск, гидрофобный эффект и лёгкая мойка на годы вперёд.</p>
+          <h3 data-ro="Protecție ceramică">Керамическое покрытие</h3>
+          <p data-ro="Protecție de durată pentru lac: luciu intens, efect hidrofob și spălare ușoară pentru ani de zile.">Долговременная защита лака: насыщенный блеск, гидрофобный эффект и лёгкая мойка на годы вперёд.</p>
         </article>
         <article class="card">
           <span class="card__num">03</span>
-          <h3>Химчистка салона</h3>
-          <p>Глубокая чистка сидений, потолка, ковров и пластика. Удаляем пятна и запахи, а не маскируем их.</p>
+          <h3 data-ro="Curățarea chimică a salonului">Химчистка салона</h3>
+          <p data-ro="Curățare profundă a scaunelor, plafonului, mochetei și plasticului. Eliminăm petele și mirosurile, nu le mascăm.">Глубокая чистка сидений, потолка, ковров и пластика. Удаляем пятна и запахи, а не маскируем их.</p>
         </article>
         <article class="card">
           <span class="card__num">04</span>
-          <h3>Детейлинг-мойка</h3>
-          <p>Бережная многофазная мойка кузова, дисков, арок и проёмов — без новых царапин и разводов.</p>
+          <h3 data-ro="Spălare detailing">Детейлинг-мойка</h3>
+          <p data-ro="Spălare delicată în mai multe etape a caroseriei, jantelor, pasajelor și pragurilor — fără zgârieturi noi și fără urme.">Бережная многофазная мойка кузова, дисков, арок и проёмов — без новых царапин и разводов.</p>
         </article>
         <article class="card">
           <span class="card__num">05</span>
-          <h3>Защитные плёнки</h3>
-          <p>Оклейка кузова и зон риска полиуретановой плёнкой: защита от сколов, песка и реагентов.</p>
+          <h3 data-ro="Folii de protecție">Защитные плёнки</h3>
+          <p data-ro="Aplicăm folie poliuretanică pe caroserie și în zonele expuse: protecție împotriva ciupiturilor, nisipului și reactivilor.">Оклейка кузова и зон риска полиуретановой плёнкой: защита от сколов, песка и реагентов.</p>
         </article>
         <article class="card">
           <span class="card__num">06</span>
-          <h3>Уход за кожей и оптикой</h3>
-          <p>Чистка и кондиционирование кожи, восстановление прозрачности фар, обновление деталей интерьера.</p>
+          <h3 data-ro="Îngrijirea pielii și a farurilor">Уход за кожей и оптикой</h3>
+          <p data-ro="Curățarea și hidratarea pielii, restabilirea transparenței farurilor, reîmprospătarea detaliilor din interior.">Чистка и кондиционирование кожи, восстановление прозрачности фар, обновление деталей интерьера.</p>
         </article>
       </div>
     </div>
@@ -111,14 +125,14 @@
   <section class="section section--alt" id="about">
     <div class="container about">
       <div class="about__text">
-        <p class="eyebrow">О нас</p>
-        <h2>Студия, где важны детали</h2>
-        <p>
+        <p class="eyebrow" data-ro="Despre noi">О нас</p>
+        <h2 data-ro="Studioul în care detaliile contează">Студия, где важны детали</h2>
+        <p data-ro="MKL Detailing este o echipă care iubește mașinile și știe cum să le îngrijească. Lucrăm cu materiale verificate, respectăm tehnologia și nu predăm mașina până când nu suntem noi înșine mulțumiți de rezultat.">
           MKL Detailing — это команда, которая любит автомобили и знает, как за ними ухаживать.
           Мы работаем с проверенными материалами, соблюдаем технологию и не выпускаем машину,
           пока сами не будем довольны результатом.
         </p>
-        <p>
+        <p data-ro="Înainte de a începe, examinăm mașina împreună cu tine, îți spunem sincer ce se poate corecta și stabilim volumul lucrărilor și termenele. Fără costuri neașteptate — doar un rezultat clar.">
           Перед началом работ осматриваем автомобиль вместе с вами, честно говорим, что можно исправить,
           и согласуем объём и сроки. Никаких неожиданных доплат — только понятный результат.
         </p>
@@ -128,22 +142,22 @@
         <li>
           <span class="about__mark"></span>
           <div>
-            <h3>Качество без компромиссов</h3>
-            <p>Профессиональная химия и оборудование, проверенные на практике.</p>
+            <h3 data-ro="Calitate fără compromisuri">Качество без компромиссов</h3>
+            <p data-ro="Produse și echipamente profesionale, verificate în practică.">Профессиональная химия и оборудование, проверенные на практике.</p>
           </div>
         </li>
         <li>
           <span class="about__mark"></span>
           <div>
-            <h3>Индивидуальный подход</h3>
-            <p>Подбираем решение под конкретный автомобиль, а не «как всем».</p>
+            <h3 data-ro="Abordare individuală">Индивидуальный подход</h3>
+            <p data-ro="Alegem soluția pentru mașina ta, nu „ca pentru toți”.">Подбираем решение под конкретный автомобиль, а не «как всем».</p>
           </div>
         </li>
         <li>
           <span class="about__mark"></span>
           <div>
-            <h3>Честные сроки и цены</h3>
-            <p>Всё согласуем заранее и держим слово.</p>
+            <h3 data-ro="Termene și prețuri corecte">Честные сроки и цены</h3>
+            <p data-ro="Stabilim totul din timp și ne ținem de cuvânt.">Всё согласуем заранее и держим слово.</p>
           </div>
         </li>
       </ul>
@@ -154,14 +168,14 @@
   <section class="section" id="process">
     <div class="container">
       <div class="section__head">
-        <p class="eyebrow">Процесс</p>
-        <h2>Как мы работаем</h2>
+        <p class="eyebrow" data-ro="Proces">Процесс</p>
+        <h2 data-ro="Cum lucrăm">Как мы работаем</h2>
       </div>
       <ol class="steps">
-        <li><span>1</span><h3>Заявка</h3><p>Вы связываетесь с нами и рассказываете о задаче.</p></li>
-        <li><span>2</span><h3>Осмотр</h3><p>Оцениваем состояние автомобиля, согласуем работы и стоимость.</p></li>
-        <li><span>3</span><h3>Работа</h3><p>Выполняем всё по технологии, без спешки и упрощений.</p></li>
-        <li><span>4</span><h3>Выдача</h3><p>Показываем результат и даём рекомендации по уходу.</p></li>
+        <li><span>1</span><h3 data-ro="Solicitare">Заявка</h3><p data-ro="Ne contactezi și ne spui de ce ai nevoie.">Вы связываетесь с нами и рассказываете о задаче.</p></li>
+        <li><span>2</span><h3 data-ro="Inspecție">Осмотр</h3><p data-ro="Evaluăm starea mașinii, stabilim lucrările și prețul.">Оцениваем состояние автомобиля, согласуем работы и стоимость.</p></li>
+        <li><span>3</span><h3 data-ro="Lucrare">Работа</h3><p data-ro="Executăm totul conform tehnologiei, fără grabă și fără scurtături.">Выполняем всё по технологии, без спешки и упрощений.</p></li>
+        <li><span>4</span><h3 data-ro="Predare">Выдача</h3><p data-ro="Îți arătăm rezultatul și îți oferim recomandări de îngrijire.">Показываем результат и даём рекомендации по уходу.</p></li>
       </ol>
     </div>
   </section>
@@ -174,18 +188,18 @@
   <section class="section section--alt" id="reviews">
     <div class="container">
       <div class="section__head">
-        <p class="eyebrow">Отзывы</p>
-        <h2>Что говорят клиенты</h2>
-        <p class="section__sub">Реальные отзывы наших клиентов.</p>
+        <p class="eyebrow" data-ro="Recenzii">Отзывы</p>
+        <h2 data-ro="Ce spun clienții">Что говорят клиенты</h2>
+        <p class="section__sub" data-ro="Recenzii reale ale clienților noștri.">Реальные отзывы наших клиентов.</p>
       </div>
 
       <div class="slots">
-        <button class="slot" type="button" data-src="images/reviews/1.jpg"><span>Фото отзыва</span></button>
-        <button class="slot" type="button" data-src="images/reviews/2.jpg"><span>Фото отзыва</span></button>
-        <button class="slot" type="button" data-src="images/reviews/3.jpg"><span>Фото отзыва</span></button>
-        <button class="slot" type="button" data-src="images/reviews/4.jpg"><span>Фото отзыва</span></button>
-        <button class="slot" type="button" data-src="images/reviews/5.jpg"><span>Фото отзыва</span></button>
-        <button class="slot" type="button" data-src="images/reviews/6.jpg"><span>Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/1.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/2.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/3.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/4.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/5.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
+        <button class="slot" type="button" data-src="images/reviews/6.jpg"><span data-ro="Foto recenzie">Фото отзыва</span></button>
       </div>
     </div>
   </section>
@@ -194,44 +208,49 @@
   <section class="section" id="contacts">
     <div class="container">
       <div class="section__head">
-        <p class="eyebrow">Контакты</p>
-        <h2>Где мы находимся</h2>
-        <p class="section__sub">Позвоните или напишите — подберём удобное время и ответим на вопросы.</p>
+        <p class="eyebrow" data-ro="Contacte">Контакты</p>
+        <h2 data-ro="Unde ne găsești">Где мы находимся</h2>
+        <p class="section__sub" data-ro="Vino la noi sau scrie-ne — găsim o oră convenabilă și răspundem la întrebări.">Приезжайте или напишите — подберём удобное время и ответим на вопросы.</p>
       </div>
 
       <div class="contacts">
         <dl class="contacts__list">
           <div>
-            <dt>Адрес</dt>
-            <!-- ЗАМЕНИТЬ: адрес -->
-            <dd class="is-empty">Адрес скоро появится</dd>
+            <dt data-ro="Adresă">Адрес</dt>
+            <dd data-ro="Chișinău, str. Grădina Botanică 2">Кишинёв, ул. Грэдина Ботаникэ, 2</dd>
+            <dd class="contacts__link">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Strada+Gr%C4%83dina+Botanic%C4%83+2%2C+Chi%C8%99in%C4%83u" target="_blank" rel="noopener" data-ro="Deschide traseul →">Проложить маршрут →</a>
+            </dd>
           </div>
           <div>
-            <dt>Телефон</dt>
-            <!-- ЗАМЕНИТЬ: <dd><a href="tel:+00000000000">+0 000 000 00 00</a></dd> -->
-            <dd class="is-empty">Телефон скоро появится</dd>
+            <dt data-ro="Telefon">Телефон</dt>
+            <!-- ЗАМЕНИТЬ: <dd><a href="tel:+373XXXXXXXX">+373 XX XXX XXX</a></dd> -->
+            <dd class="is-empty" data-ro="Telefonul va apărea în curând">Телефон скоро появится</dd>
           </div>
           <div>
-            <dt>Часы работы</dt>
-            <!-- ЗАМЕНИТЬ: часы работы -->
-            <dd class="is-empty">Уточняются</dd>
+            <dt data-ro="Program">Часы работы</dt>
+            <dd class="hours">
+              <div><span data-ro="Luni – Vineri">Пн – Пт</span><span>6:00 – 18:00</span></div>
+              <div><span data-ro="Sâmbătă">Суббота</span><span>6:00 – 11:30</span></div>
+              <div class="is-off"><span data-ro="Duminică">Воскресенье</span><span data-ro="zi liberă">выходной</span></div>
+            </dd>
           </div>
           <div>
-            <dt>Мы в соцсетях</dt>
+            <dt data-ro="Rețele sociale">Мы в соцсетях</dt>
             <!-- ЗАМЕНИТЬ: ссылки на Instagram / Telegram / WhatsApp и т. д. -->
-            <dd class="is-empty">Ссылки скоро появятся</dd>
+            <dd class="is-empty" data-ro="Linkurile vor apărea în curând">Ссылки скоро появятся</dd>
           </div>
         </dl>
 
         <div class="map">
-          <!-- ЗАМЕНИТЬ: вставьте сюда <iframe> из Google Maps (Поделиться → Встроить карту)
-               и удалите блок .map__empty ниже -->
-          <div class="map__empty">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>
-            </svg>
-            <span>Здесь будет карта Google Maps</span>
-          </div>
+          <!-- Карта строится по адресу. Чтобы поставить точную метку студии,
+               замените src на ссылку из Google Maps: Поделиться → Встроить карту -->
+          <iframe
+            title="Google Maps — MKL Detailing"
+            src="https://www.google.com/maps?q=Strada+Gr%C4%83dina+Botanic%C4%83+2%2C+Chi%C8%99in%C4%83u&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
         </div>
       </div>
     </div>
@@ -245,13 +264,13 @@
       <img src="images/logo.png" alt="" width="36" height="36">
       <span class="brand__name">MKL <em>Detailing</em></span>
     </a>
-    <p>© <span id="year">2026</span> MKL Detailing. Все права защищены.</p>
+    <p>© <span id="year">2026</span> MKL Detailing. <span data-ro="Toate drepturile rezervate.">Все права защищены.</span></p>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden>
-  <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
-  <img src="" alt="Фото отзыва">
+  <button class="lightbox__close" type="button" aria-label="×">×</button>
+  <img src="" alt="">
 </div>
 
 <script src="js/main.js"></script>
