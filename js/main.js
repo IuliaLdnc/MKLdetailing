@@ -1,8 +1,7 @@
 (function () {
   'use strict';
 
-  var API_URL = '';
-  var FALLBACK_URL = 'https://formsubmit.co/ajax/iulialadaniuc213@gmail.com';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzlH86DWsJdY8WKnvtY6VX18tXHEaGAQXUFIsEW19UFpl8V8aOzbLLeEN1TIX-MtWpV/exec';
 
   var STRINGS = {
     ru: { menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', nav: 'Основная навигация', close: 'Закрыть',
@@ -112,27 +111,9 @@
   }
 
   function send(payload) {
-    if (API_URL) {
-      return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
-        .then(function (res) { return res.json(); })
-        .then(function (data) { if (!data || !data.ok) throw new Error('rejected'); });
-    }
-    return fetch(FALLBACK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        'Имя': payload.name,
-        'Телефон': payload.phone,
-        'Язык сайта': payload.lang === 'ro' ? 'Română' : 'Русский',
-        _subject: 'Новая заявка с сайта MKL Detailing — ' + payload.name,
-        _template: 'table',
-        _captcha: 'false'
-      })
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || String(data.success) === 'false') throw new Error('rejected');
-      });
-    });
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (res) { return res.json(); })
+      .then(function (data) { if (!data || !data.ok) throw new Error('rejected'); });
   }
 
   function setupModal(dialog, validate) {
@@ -249,23 +230,19 @@
     });
     if (location.hash === '#booking') openBooking();
 
-    if (API_URL) {
-      var openReview = setupModal(reviewDialog, validateReview);
-      document.querySelector('[data-review]').addEventListener('click', openReview);
-      document.getElementById('review-cta').hidden = false;
-      if (location.hash === '#review') openReview();
-    }
+    var openReview = setupModal(reviewDialog, validateReview);
+    document.querySelector('[data-review]').addEventListener('click', openReview);
+    document.getElementById('review-cta').hidden = false;
+    if (location.hash === '#review') openReview();
   }
 
-  if (API_URL) {
-    fetch(API_URL)
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        quotesData = Array.isArray(data.reviews) ? data.reviews : [];
-        renderQuotes();
-      })
-      .catch(function () {});
-  }
+  fetch(API_URL)
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      quotesData = Array.isArray(data.reviews) ? data.reviews : [];
+      renderQuotes();
+    })
+    .catch(function () {});
 
   var items = document.querySelectorAll('.section__head, .card, .about__text, .about__list li, .steps li, .ba figure, .shots .zoom, .contacts > *');
   if ('IntersectionObserver' in window) {
