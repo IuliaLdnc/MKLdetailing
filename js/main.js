@@ -6,12 +6,12 @@
 
   var STRINGS = {
     ru: { menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', nav: 'Основная навигация',
-          review: 'Отзыв клиента', openReview: 'Открыть фото отзыва', close: 'Закрыть',
+          close: 'Закрыть',
           send: 'Отправить', sending: 'Отправляем…',
           badName: 'Введите имя.', badPhone: 'Проверьте номер телефона.',
           sendError: 'Не удалось отправить. Попробуйте ещё раз или напишите нам в Instagram.' },
     ro: { menuOpen: 'Deschide meniul', menuClose: 'Închide meniul', nav: 'Navigare principală',
-          review: 'Recenzia clientului', openReview: 'Deschide fotografia recenziei', close: 'Închide',
+          close: 'Închide',
           send: 'Trimite', sending: 'Se trimite…',
           badName: 'Introdu numele.', badPhone: 'Verifică numărul de telefon.',
           sendError: 'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe Instagram.' }
@@ -45,10 +45,6 @@
     document.getElementById('nav').setAttribute('aria-label', t.nav);
     document.querySelector('.lightbox__close').setAttribute('aria-label', t.close);
     document.querySelector('.booking__close').setAttribute('aria-label', t.close);
-    document.querySelectorAll('.slot.is-filled').forEach(function (s) {
-      s.setAttribute('aria-label', t.openReview);
-      s.querySelector('img').alt = t.review;
-    });
     var b = document.getElementById('burger');
     b.setAttribute('aria-label', b.getAttribute('aria-expanded') === 'true' ? t.menuClose : t.menuOpen);
     if (remember) { try { localStorage.setItem('lang', next); } catch (e) {} }
@@ -76,21 +72,13 @@
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = lightbox.querySelector('img');
 
-  document.querySelectorAll('.slot[data-src]').forEach(function (slot) {
-    var img = new Image();
-    img.alt = STRINGS[lang].review;
-    img.loading = 'lazy';
-    img.onload = function () {
-      slot.textContent = '';
-      slot.appendChild(img);
-      slot.classList.add('is-filled');
-      slot.setAttribute('aria-label', STRINGS[lang].openReview);
-      slot.addEventListener('click', function () {
-        lightboxImg.src = img.src;
-        lightbox.hidden = false;
-      });
-    };
-    img.src = slot.dataset.src;
+  document.querySelectorAll('.zoom').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.hidden = false;
+    });
   });
 
   function closeLightbox() { lightbox.hidden = true; lightboxImg.removeAttribute('src'); }
@@ -181,7 +169,7 @@
       });
   });
 
-  var items = document.querySelectorAll('.section__head, .card, .about__text, .about__list li, .steps li, .slot, .contacts > *');
+  var items = document.querySelectorAll('.section__head, .card, .about__text, .about__list li, .steps li, .ba figure, .shots .zoom, .contacts > *');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
