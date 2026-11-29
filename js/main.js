@@ -1,26 +1,34 @@
 (function () {
   'use strict';
 
-  var year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  var API_URL = '';
+  var FALLBACK_URL = 'https://formsubmit.co/ajax/iulialadaniuc213@gmail.com';
 
   var STRINGS = {
-    ru: { menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', nav: 'Основная навигация',
-          close: 'Закрыть',
-          send: 'Отправить', sending: 'Отправляем…',
-          badName: 'Введите имя.', badPhone: 'Проверьте номер телефона.',
-          sendError: 'Не удалось отправить. Попробуйте ещё раз или напишите нам в Instagram.' },
-    ro: { menuOpen: 'Deschide meniul', menuClose: 'Închide meniul', nav: 'Navigare principală',
-          close: 'Închide',
-          send: 'Trimite', sending: 'Se trimite…',
-          badName: 'Introdu numele.', badPhone: 'Verifică numărul de telefon.',
-          sendError: 'Nu s-a putut trimite. Încearcă din nou sau scrie-ne pe Instagram.' }
+    ru: { menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', nav: 'Основная навигация', close: 'Закрыть',
+          send: 'Отправить', sending: 'Отправляем…', locale: 'ru-RU',
+          badName: 'Введите имя.', badPhone: 'Проверьте номер телефона.', badText: 'Напишите хотя бы пару слов.',
+          sendError: 'Не удалось отправить. Попробуйте ещё раз или позвоните нам.' },
+    ro: { menuOpen: 'Deschide meniul', menuClose: 'Închide meniul', nav: 'Navigare principală', close: 'Închide',
+          send: 'Trimite', sending: 'Se trimite…', locale: 'ro-RO',
+          badName: 'Introdu numele.', badPhone: 'Verifică numărul de telefon.', badText: 'Scrie măcar câteva cuvinte.',
+          sendError: 'Nu s-a putut trimite. Încearcă din nou sau sună-ne.' }
   };
+
   var lang = 'ru';
+  var quotesData = null;
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  var quotesBox = document.getElementById('quotes');
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = lightbox.querySelector('img');
   var translatable = Array.prototype.slice.call(document.querySelectorAll('[data-ro]'));
+
   translatable.forEach(function (el) {
     el._ru = el.tagName === 'META' ? el.content : el.textContent;
   });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   function detectLang() {
     try {
@@ -33,6 +41,7 @@
 
   function setLang(next, remember) {
     lang = next;
+    var t = STRINGS[next];
     translatable.forEach(function (el) {
       var value = next === 'ro' ? el.dataset.ro : el._ru;
       if (el.tagName === 'META') el.content = value; else el.textContent = value;
@@ -41,13 +50,168 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === next));
     });
-    var t = STRINGS[next];
-    document.getElementById('nav').setAttribute('aria-label', t.nav);
-    document.querySelector('.lightbox__close').setAttribute('aria-label', t.close);
-    document.querySelector('.booking__close').setAttribute('aria-label', t.close);
-    var b = document.getElementById('burger');
-    b.setAttribute('aria-label', b.getAttribute('aria-expanded') === 'true' ? t.menuClose : t.menuOpen);
+    nav.setAttribute('aria-label', t.nav);
+    document.querySelectorAll('.lightbox__close, .modal__close').forEach(function (b) {
+      b.setAttribute('aria-label', t.close);
+    });
+    burger.setAttribute('aria-label', burger.getAttribute('aria-expanded') === 'true' ? t.menuClose : t.menuOpen);
+    renderQuotes();
     if (remember) { try { localStorage.setItem('lang', next); } catch (e) {} }
+  }
+
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? STRINGS[lang].menuClose : STRINGS[lang].menuOpen);
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute('src');
+  }
+
+  function renderQuotes() {
+    if (!quotesData) return;
+    quotesBox.textContent = '';
+    quotesData.forEach(function (r) {
+      var rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+      var card = document.createElement('blockquote');
+      card.className = 'quote';
+
+      var stars = document.createElement('div');
+      stars.className = 'quote__stars';
+      stars.setAttribute('aria-label', rating + ' / 5');
+      stars.textContent = '★★★★★'.slice(0, rating);
+      if (rating < 5) {
+        var empty = document.createElement('span');
+        empty.textContent = '★★★★★'.slice(rating);
+        stars.appendChild(empty);
+      }
+
+      var text = document.createElement('p');
+      text.textContent = String(r.text || '');
+
+      var footer = document.createElement('footer');
+      var name = document.createElement('cite');
+      name.textContent = String(r.name || '');
+      footer.appendChild(name);
+      var date = new Date(r.date);
+      if (!isNaN(date)) {
+        var time = document.createElement('time');
+        time.dateTime = date.toISOString();
+        time.textContent = date.toLocaleDateString(STRINGS[lang].locale, { year: 'numeric', month: 'long', day: 'numeric' });
+        footer.appendChild(time);
+      }
+
+      card.appendChild(stars);
+      card.appendChild(text);
+      card.appendChild(footer);
+      quotesBox.appendChild(card);
+    });
+    quotesBox.hidden = quotesData.length === 0;
+  }
+
+  function send(payload) {
+    if (API_URL) {
+      return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(function (res) { return res.json(); })
+        .then(function (data) { if (!data || !data.ok) throw new Error('rejected'); });
+    }
+    return fetch(FALLBACK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        'Имя': payload.name,
+        'Телефон': payload.phone,
+        'Язык сайта': payload.lang === 'ro' ? 'Română' : 'Русский',
+        _subject: 'Новая заявка с сайта MKL Detailing — ' + payload.name,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || String(data.success) === 'false') throw new Error('rejected');
+      });
+    });
+  }
+
+  function setupModal(dialog, validate) {
+    var form = dialog.querySelector('form');
+    var done = dialog.querySelector('.modal__done');
+    var status = dialog.querySelector('.modal__status');
+    var submit = form.querySelector('[type="submit"]');
+
+    function showStatus(text) {
+      status.textContent = text || '';
+      status.hidden = !text;
+    }
+
+    function clearInvalid() {
+      form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+
+    function showDone() {
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+    }
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog || e.target.closest('.modal__close, [data-close]')) dialog.close();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearInvalid();
+      var result = validate(form, STRINGS[lang]);
+      if (result.error) {
+        result.field.classList.add('is-invalid');
+        showStatus(result.error);
+        result.field.focus();
+        return;
+      }
+      if (form.elements._honey.value) { showDone(); return; }
+
+      showStatus('');
+      submit.disabled = true;
+      submit.textContent = STRINGS[lang].sending;
+
+      send(result.payload)
+        .then(showDone)
+        .catch(function () { showStatus(STRINGS[lang].sendError); })
+        .then(function () {
+          submit.disabled = false;
+          submit.textContent = STRINGS[lang].send;
+        });
+    });
+
+    return function open() {
+      setMenu(false);
+      clearInvalid();
+      showStatus('');
+      form.hidden = false;
+      done.hidden = true;
+      dialog.showModal();
+      form.elements.name.focus();
+    };
+  }
+
+  function validateBooking(form, t) {
+    var name = form.elements.name.value.trim();
+    var phone = form.elements.phone.value.trim();
+    if (name.length < 2) return { error: t.badName, field: form.elements.name };
+    if (!/^[+\d\s().-]+$/.test(phone) || phone.replace(/\D/g, '').length < 6) {
+      return { error: t.badPhone, field: form.elements.phone };
+    }
+    return { payload: { type: 'booking', name: name, phone: phone, lang: lang } };
+  }
+
+  function validateReview(form, t) {
+    var name = form.elements.name.value.trim();
+    var text = form.elements.text.value.trim();
+    if (name.length < 2) return { error: t.badName, field: form.elements.name };
+    if (text.length < 10) return { error: t.badText, field: form.elements.text };
+    return { payload: { type: 'review', name: name, text: text, rating: Number(form.elements.rating.value) || 5, lang: lang } };
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -55,22 +219,12 @@
   });
   setLang(detectLang(), false);
 
-  var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-  function setMenu(open) {
-    nav.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? STRINGS[lang].menuClose : STRINGS[lang].menuOpen);
-  }
   burger.addEventListener('click', function () {
     setMenu(!nav.classList.contains('is-open'));
   });
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') setMenu(false);
   });
-
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = lightbox.querySelector('img');
 
   document.querySelectorAll('.zoom').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -80,94 +234,38 @@
       lightbox.hidden = false;
     });
   });
-
-  function closeLightbox() { lightbox.hidden = true; lightboxImg.removeAttribute('src'); }
   lightbox.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeLightbox(); setMenu(false); }
   });
 
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/iulialadaniuc213@gmail.com';
-  var booking = document.getElementById('booking');
-  var bookingForm = document.getElementById('booking-form');
-  var bookingDone = booking.querySelector('.booking__done');
-  var bookingStatus = booking.querySelector('.booking__status');
-  var submitBtn = bookingForm.querySelector('[type="submit"]');
-  var nameInput = bookingForm.elements.name;
-  var phoneInput = bookingForm.elements.phone;
+  var bookingDialog = document.getElementById('booking');
+  var reviewDialog = document.getElementById('review');
 
-  function showStatus(text) {
-    bookingStatus.textContent = text || '';
-    bookingStatus.hidden = !text;
-  }
-
-  function openBooking() {
-    setMenu(false);
-    bookingForm.hidden = false;
-    bookingDone.hidden = true;
-    showStatus('');
-    nameInput.classList.remove('is-invalid');
-    phoneInput.classList.remove('is-invalid');
-    booking.showModal();
-    nameInput.focus();
-  }
-
-  if (typeof booking.showModal === 'function') {
+  if (typeof bookingDialog.showModal === 'function') {
+    var openBooking = setupModal(bookingDialog, validateBooking);
     document.querySelectorAll('[data-book]').forEach(function (el) {
       el.addEventListener('click', function (e) { e.preventDefault(); openBooking(); });
     });
     if (location.hash === '#booking') openBooking();
+
+    if (API_URL) {
+      var openReview = setupModal(reviewDialog, validateReview);
+      document.querySelector('[data-review]').addEventListener('click', openReview);
+      document.getElementById('review-cta').hidden = false;
+      if (location.hash === '#review') openReview();
+    }
   }
 
-  booking.addEventListener('click', function (e) {
-    if (e.target === booking || e.target.closest('.booking__close, [data-close]')) booking.close();
-  });
-
-  bookingForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = STRINGS[lang];
-    var name = nameInput.value.trim();
-    var phone = phoneInput.value.trim();
-    var nameOk = name.length >= 2;
-    var phoneOk = /^[+\d\s().-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 6;
-    nameInput.classList.toggle('is-invalid', !nameOk);
-    phoneInput.classList.toggle('is-invalid', !phoneOk);
-    if (!nameOk) { showStatus(t.badName); nameInput.focus(); return; }
-    if (!phoneOk) { showStatus(t.badPhone); phoneInput.focus(); return; }
-    if (bookingForm.elements._honey.value) { bookingForm.hidden = true; bookingDone.hidden = false; return; }
-
-    showStatus('');
-    submitBtn.disabled = true;
-    submitBtn.textContent = t.sending;
-
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        'Имя': name,
-        'Телефон': phone,
-        'Язык сайта': lang === 'ro' ? 'Română' : 'Русский',
-        _subject: 'Новая заявка с сайта MKL Detailing — ' + name,
-        _template: 'table',
-        _captcha: 'false'
+  if (API_URL) {
+    fetch(API_URL)
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        quotesData = Array.isArray(data.reviews) ? data.reviews : [];
+        renderQuotes();
       })
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'send failed');
-        });
-      })
-      .then(function () {
-        bookingForm.reset();
-        bookingForm.hidden = true;
-        bookingDone.hidden = false;
-      })
-      .catch(function () { showStatus(STRINGS[lang].sendError); })
-      .then(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = STRINGS[lang].send;
-      });
-  });
+      .catch(function () {});
+  }
 
   var items = document.querySelectorAll('.section__head, .card, .about__text, .about__list li, .steps li, .ba figure, .shots .zoom, .contacts > *');
   if ('IntersectionObserver' in window) {

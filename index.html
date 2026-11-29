@@ -198,8 +198,10 @@
         <button class="zoom" type="button"><img src="images/reviews/2.jpg" alt="Анна Мельник — ★★★★★" width="1100" height="934" loading="lazy"></button>
       </div>
 
-      <div class="reviews__cta">
-        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=MKL+Detailing+MD+Chi%C8%99in%C4%83u" target="_blank" rel="noopener" data-ro="Lasă o recenzie pe Google">Оставить отзыв в Google</a>
+      <div class="quotes" id="quotes" hidden></div>
+
+      <div class="reviews__cta" id="review-cta" hidden>
+        <button class="btn btn--ghost" type="button" data-review data-ro="Lasă o recenzie">Оставить отзыв</button>
       </div>
     </div>
   </section>
@@ -273,12 +275,12 @@
   </div>
 </footer>
 
-<dialog class="booking" id="booking" aria-labelledby="booking-title">
-  <button class="booking__close" type="button" aria-label="×">×</button>
+<dialog class="modal" id="booking" aria-labelledby="booking-title">
+  <button class="modal__close" type="button" aria-label="×">×</button>
 
-  <form class="booking__form" id="booking-form" novalidate>
+  <form class="modal__form" id="booking-form" novalidate>
     <h2 id="booking-title" data-ro="Lasă o cerere">Оставьте заявку</h2>
-    <p class="booking__sub" data-ro="Lasă-ți numele și numărul de telefon — te sunăm înapoi și stabilim o oră convenabilă.">Оставьте имя и номер телефона — мы перезвоним и подберём удобное время.</p>
+    <p class="modal__sub" data-ro="Lasă-ți numele și numărul de telefon — te sunăm înapoi și stabilim o oră convenabilă.">Оставьте имя и номер телефона — мы перезвоним и подберём удобное время.</p>
 
     <label class="field">
       <span data-ro="Nume">Имя</span>
@@ -288,16 +290,57 @@
       <span data-ro="Telefon">Телефон</span>
       <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="060000000" required>
     </label>
-    <input class="booking__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input class="modal__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <p class="booking__status" role="alert" hidden></p>
+    <p class="modal__status" role="alert" hidden></p>
     <button class="btn" type="submit" data-ro="Trimite">Отправить</button>
   </form>
 
-  <div class="booking__done" hidden>
-    <span class="booking__check" aria-hidden="true">✓</span>
+  <div class="modal__done" hidden>
+    <span class="modal__check" aria-hidden="true">✓</span>
     <h2 data-ro="Mulțumim! Cererea a fost trimisă">Спасибо! Заявка отправлена</h2>
-    <p class="booking__sub" data-ro="Te contactăm în cel mai scurt timp.">Мы свяжемся с вами в ближайшее время.</p>
+    <p class="modal__sub" data-ro="Te contactăm în cel mai scurt timp.">Мы свяжемся с вами в ближайшее время.</p>
+    <button class="btn btn--ghost" type="button" data-close data-ro="Închide">Закрыть</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="review" aria-labelledby="review-title">
+  <button class="modal__close" type="button" aria-label="×">×</button>
+
+  <form class="modal__form" id="review-form" novalidate>
+    <h2 id="review-title" data-ro="Lasă o recenzie">Оставьте отзыв</h2>
+    <p class="modal__sub" data-ro="Spune-ne cum a fost. Recenzia va apărea pe site după verificare.">Расскажите, как всё прошло. Отзыв появится на сайте после проверки.</p>
+
+    <label class="field">
+      <span data-ro="Nume">Имя</span>
+      <input type="text" name="name" autocomplete="name" maxlength="60" required>
+    </label>
+
+    <fieldset class="stars">
+      <legend data-ro="Evaluare">Оценка</legend>
+      <div class="stars__row">
+        <input type="radio" name="rating" id="star5" value="5" checked><label for="star5" aria-label="5">★</label>
+        <input type="radio" name="rating" id="star4" value="4"><label for="star4" aria-label="4">★</label>
+        <input type="radio" name="rating" id="star3" value="3"><label for="star3" aria-label="3">★</label>
+        <input type="radio" name="rating" id="star2" value="2"><label for="star2" aria-label="2">★</label>
+        <input type="radio" name="rating" id="star1" value="1"><label for="star1" aria-label="1">★</label>
+      </div>
+    </fieldset>
+
+    <label class="field">
+      <span data-ro="Recenzie">Отзыв</span>
+      <textarea name="text" rows="4" maxlength="1000" required></textarea>
+    </label>
+    <input class="modal__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p class="modal__status" role="alert" hidden></p>
+    <button class="btn" type="submit" data-ro="Trimite">Отправить</button>
+  </form>
+
+  <div class="modal__done" hidden>
+    <span class="modal__check" aria-hidden="true">✓</span>
+    <h2 data-ro="Mulțumim pentru recenzie!">Спасибо за отзыв!</h2>
+    <p class="modal__sub" data-ro="Va apărea pe site după verificare.">Он появится на сайте после проверки.</p>
     <button class="btn btn--ghost" type="button" data-close data-ro="Închide">Закрыть</button>
   </div>
 </dialog>
