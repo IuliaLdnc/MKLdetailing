@@ -1,8 +1,4 @@
 <!doctype html>
-<!--
-  Сайт на двух языках. Русский текст написан прямо в тегах,
-  румынский — в атрибуте data-ro того же тега. Меняйте оба сразу.
--->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -40,7 +36,7 @@
       <button type="button" data-lang="ro" aria-pressed="false" title="Română">RO</button>
     </div>
 
-    <a class="btn btn--small header__cta" href="#contacts" data-ro="Programează-te">Записаться</a>
+    <a class="btn btn--small header__cta" href="#contacts" data-book data-ro="Programează-te">Записаться</a>
 
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
@@ -50,7 +46,6 @@
 
 <main>
 
-  <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
@@ -64,7 +59,7 @@
           Работаем аккуратно, без спешки и относимся к каждой машине как к своей.
         </p>
         <div class="hero__actions">
-          <a class="btn" href="#contacts" data-ro="Programează-te">Записаться</a>
+          <a class="btn" href="#contacts" data-book data-ro="Programează-te">Записаться</a>
           <a class="btn btn--ghost" href="#services" data-ro="Serviciile noastre">Наши услуги</a>
         </div>
       </div>
@@ -77,7 +72,6 @@
     <div class="hero__stripe" aria-hidden="true"></div>
   </section>
 
-  <!-- ============ УСЛУГИ ============ -->
   <section class="section" id="services">
     <div class="container">
       <div class="section__head">
@@ -121,7 +115,6 @@
     </div>
   </section>
 
-  <!-- ============ О НАС ============ -->
   <section class="section section--alt" id="about">
     <div class="container about">
       <div class="about__text">
@@ -164,7 +157,6 @@
     </div>
   </section>
 
-  <!-- ============ КАК МЫ РАБОТАЕМ ============ -->
   <section class="section" id="process">
     <div class="container">
       <div class="section__head">
@@ -180,11 +172,6 @@
     </div>
   </section>
 
-  <!-- ============ ОТЗЫВЫ ============
-       Чтобы добавить фото отзывов, положите файлы в папку images/reviews/
-       с именами 1.jpg, 2.jpg, 3.jpg ... — они появятся в ячейках автоматически.
-       Нужно больше ячеек? Скопируйте строку <button class="slot" ...> и увеличьте номер.
-  -->
   <section class="section section--alt" id="reviews">
     <div class="container">
       <div class="section__head">
@@ -204,7 +191,6 @@
     </div>
   </section>
 
-  <!-- ============ КОНТАКТЫ ============ -->
   <section class="section" id="contacts">
     <div class="container">
       <div class="section__head">
@@ -224,7 +210,6 @@
           </div>
           <div>
             <dt data-ro="Telefon">Телефон</dt>
-            <!-- ЗАМЕНИТЬ: <dd><a href="tel:+373XXXXXXXX">+373 XX XXX XXX</a></dd> -->
             <dd class="is-empty" data-ro="Telefonul va apărea în curând">Телефон скоро появится</dd>
           </div>
           <div>
@@ -246,11 +231,12 @@
               </a>
             </dd>
           </div>
+          <div>
+            <a class="btn contacts__cta" href="#contacts" data-book data-ro="Programează-te">Записаться</a>
+          </div>
         </dl>
 
         <div class="map">
-          <!-- Карта строится по адресу. Чтобы поставить точную метку студии,
-               замените src на ссылку из Google Maps: Поделиться → Встроить карту -->
           <iframe
             title="Google Maps — MKL Detailing"
             src="https://www.google.com/maps?q=Strada+Gr%C4%83dina+Botanic%C4%83+2%2F1%2C+Chi%C8%99in%C4%83u&z=16&output=embed"
@@ -273,6 +259,35 @@
     <p>© <span id="year">2026</span> MKL Detailing. <span data-ro="Toate drepturile rezervate.">Все права защищены.</span></p>
   </div>
 </footer>
+
+<dialog class="booking" id="booking" aria-labelledby="booking-title">
+  <button class="booking__close" type="button" aria-label="×">×</button>
+
+  <form class="booking__form" id="booking-form" novalidate>
+    <h2 id="booking-title" data-ro="Lasă o cerere">Оставьте заявку</h2>
+    <p class="booking__sub" data-ro="Lasă-ți numele și numărul de telefon — te sunăm înapoi și stabilim o oră convenabilă.">Оставьте имя и номер телефона — мы перезвоним и подберём удобное время.</p>
+
+    <label class="field">
+      <span data-ro="Nume">Имя</span>
+      <input type="text" name="name" autocomplete="name" maxlength="60" required>
+    </label>
+    <label class="field">
+      <span data-ro="Telefon">Телефон</span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+373" required>
+    </label>
+    <input class="booking__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p class="booking__status" role="alert" hidden></p>
+    <button class="btn" type="submit" data-ro="Trimite">Отправить</button>
+  </form>
+
+  <div class="booking__done" hidden>
+    <span class="booking__check" aria-hidden="true">✓</span>
+    <h2 data-ro="Mulțumim! Cererea a fost trimisă">Спасибо! Заявка отправлена</h2>
+    <p class="booking__sub" data-ro="Te contactăm în cel mai scurt timp.">Мы свяжемся с вами в ближайшее время.</p>
+    <button class="btn btn--ghost" type="button" data-close data-ro="Închide">Закрыть</button>
+  </div>
+</dialog>
 
 <div class="lightbox" id="lightbox" hidden>
   <button class="lightbox__close" type="button" aria-label="×">×</button>
